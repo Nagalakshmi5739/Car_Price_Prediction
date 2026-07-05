@@ -1,7 +1,3 @@
-# Car Price Prediction Streamlit App
-
-This Streamlit app predicts car price based on model inputs.
-
 ## Run locally
 
 1. Create a virtual environment:
