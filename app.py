@@ -54,40 +54,75 @@ owner_type_encoder=joblib.load("models/owner_type_encoder.pkl")
 
 
 
-st.title("Car Price Prediction")
+st.title("🚗 Car Price Prediction")
 
 brand = st.selectbox(
     "Brand",
     [None] + list(brand_encoder.classes_),
-    format_func=lambda x: "Select Brand" if x is None else x
+    format_func=lambda x: "Select Brand" if x is None else x,
+    key='brand'
 )
 model_name = st.selectbox(
     "Model",
     [None] + list(model_encoder.classes_),
-    format_func=lambda x: "Select Model" if x is None else x
+    format_func=lambda x: "Select Model" if x is None else x,
+    key='model_name'
 )
-year = st.number_input("Year",value=2020, min_value=1990, max_value=2025)
+year = st.text_input("Year", placeholder='enter the year of purchase eg:2016', key='year')
 
-km = st.number_input("Kilometers Driven",min_value=0)
+km = st.text_input("Kilometers Driven", placeholder='enter the kilometers driven eg:15000', key='km')
 
-fuel = st.selectbox("Fuel Type",["Petrol", "Diesel"],index=None,placeholder='select fuel type')
+fuel = st.selectbox(
+    "Fuel Type",
+    [None, "Petrol", "Diesel"],
+    format_func=lambda x: "Select Fuel Type" if x is None else x,
+    key='fuel'
+)
 
-transmission = st.selectbox("Transmission", ["Manual", "Automatic"],index=None,placeholder='select transmission')
+transmission = st.selectbox(
+    "Transmission",
+    [None, "Manual", "Automatic"],
+    format_func=lambda x: "Select Transmission" if x is None else x,
+    key='transmission'
+)
 
-owner = st.selectbox("Owner Type", ["First", "Second", "Third"],placeholder='select ownertype')
+owner = st.selectbox(
+    "Owner Type",
+    [None, "First", "Second", "Third"],
+    format_func=lambda x: "Select Owner Type" if x is None else x,
+    key='owner'
+)
 
-mileage = st.number_input("Mileage",placeholder='enter the mileage',min_value=2,max_value=90,step=1)
+mileage = st.text_input(
+    "Mileage",
+    placeholder="Enter the mileage eg: 15",
+    key='mileage'
+)
 
-engine = st.number_input("Engine",placeholder='enter the engine capacity',min_value=500,max_value=3000,step=1)
+engine = st.text_input("Engine", placeholder='enter the engine capacity eg: 1000', key='engine')
 
-power = st.number_input("Power",placeholder='enter power',min_value=10,max_value=400,step=1)
+power = st.text_input("Power", placeholder='enter power eg: 70', key='power')
 
-seats = st.selectbox("Seats", [2, 4, 5, 7, 9], index=None, placeholder='select number of seats')
+seats = st.selectbox(
+    "Seats",
+    [None, "2", "4", "5", "7", "9"],
+    format_func=lambda x: "Select Seats" if x is None else str(x),
+    key='seats'
+)
 
 if st.button("Predict Price"):
-    if None in [brand, model_name, fuel, transmission, owner]:
+    
+    if None in [brand, model_name, fuel, transmission, owner, seats]:
         st.error("Please fill all the fields.")
         st.stop()
+
+    mileage = int(mileage)
+    engine = int(engine)
+    power = int(power)
+    year = int(year)
+    km = int(km)
+    seats = int(seats)
+
 
     input_df = pd.DataFrame({
         "Brand": [brand],
@@ -109,6 +144,17 @@ if st.button("Predict Price"):
     input_df["Transmission"] = transmission_encoder.transform(input_df["Transmission"])
     input_df[["Owner_Type"]] = owner_type_encoder.transform(input_df[["Owner_Type"]])
 
-    prediction = model.predict(input_df)
-    st.success(f"Predicted Price: ₹{prediction[0]:,.2f}")
+    if mileage < 2 or mileage > 90:
+        st.error("Mileage must be between 2 to 90 km/l.")
+    elif engine < 100 or engine > 3000:
+        st.error("Engine must be between 100 to 3000.")
+    elif power < 10 or power > 500:
+        st.error('Power must be between 10 to 500.')
+    elif year < 2000 or year > 2025:
+        st.error("Enter a valid manufacturing year.")
+    elif km < 0:
+        st.error("Kilometers driven cannot be negative.")
+    else:
+        prediction = model.predict(input_df)
+        st.success(f"Predicted Price: ₹{prediction[0]}")
 
