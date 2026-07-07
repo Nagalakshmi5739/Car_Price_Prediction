@@ -144,17 +144,17 @@ if st.button("Predict Price"):
     input_df["Transmission"] = transmission_encoder.transform(input_df["Transmission"])
     input_df[["Owner_Type"]] = owner_type_encoder.transform(input_df[["Owner_Type"]])
 
-    if mileage < 2 or mileage > 90:
-        st.error("Mileage must be between 2 to 90 km/l.")
-    elif engine < 100 or engine > 3000:
-        st.error("Engine must be between 100 to 3000.")
-    elif power < 10 or power > 500:
-        st.error('Power must be between 10 to 500.')
+    if mileage < 5 or mileage > 50:
+        st.error("Mileage must be between 5 to 50 km/l.")
+    elif engine < 500 or engine > 5000:
+        st.error("Engine must be between 500 to 5000.")
+    elif power < 50 or power > 500:
+        st.error('Power must be between 50 to 500.')
     elif year < 2000 or year > 2025:
         st.error("Enter a valid manufacturing year.")
     elif km < 0:
         st.error("Kilometers driven cannot be negative.")
     else:
         prediction = model.predict(input_df)
-        st.success(f"Predicted Price: ₹{prediction[0]}")
+        st.success(f"Predicted Price: ₹{prediction[0]:,.0f}")
 
