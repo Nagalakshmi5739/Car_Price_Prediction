@@ -8,16 +8,16 @@ st.markdown(
     """
     <style>
     [data-testid="stAppViewContainer"] {
-        background: linear-gradient(180deg, #0b1720 0%, #10253a 45%, #122b42 100%);
-        color: #f5f7fb;
+        background: #f5f7fb;
+        color: #222222;
     }
     .stApp {
-        color: #f5f7fb;
+        color: #222222;
     }
     .css-18e3th9, .css-1d391kg {
-        background: rgba(16, 37, 58, 0.92);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
         border-radius: 20px;
     }
     .stButton>button {
@@ -29,16 +29,16 @@ st.markdown(
         background-color: #176387;
     }
     .css-1v0mbdj.e1fqkh3o3 {
-        color: #f5f7fb;
+        color: #222222;
     }
     .css-1v0mbdj.e1fqkh3o3 h1 {
-        color: #ffffff;
+        color: #222222;
     }
     .stMarkdown, .stText, .stSelectbox, .stNumberInput {
-        color: #f5f7fb;
+        color: #222222;
     }
     .css-1q8dd3e.edgvbvh3 {
-        color: #f5f7fb;
+        color: #222222;
     }
     </style>
     """,
